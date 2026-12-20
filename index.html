@@ -1,105 +1,96 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="StudyKit: herramientas sencillas para organizar tus estudios, planificar tareas y preparar exámenes con más claridad.">
-<meta name="theme-color" content="#f6f7f1">
-<title>StudyKit — Organiza tus estudios</title>
-<style>
-:root{--ink:#20352f;--muted:#66766f;--sage:#dfe9df;--sage2:#eef3eb;--cream:#f7f7f1;--white:#fff;--line:#e4e9e1;--accent:#426b58;--accent2:#315542;--peach:#f3e7dc;--shadow:0 18px 50px rgba(32,53,47,.09)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(32,53,47,.07)}.brand{font-weight:850;letter-spacing:.11em;font-size:1.12rem}.brand span{color:var(--accent)}nav{display:flex;gap:28px;align-items:center;font-size:.92rem;color:var(--muted)}nav a:hover{color:var(--accent)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:white;padding:12px 20px;font-weight:700;transition:.2s;border:0;cursor:pointer}.nav-cta:hover,.btn:hover{background:var(--accent2);transform:translateY(-1px)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding:76px 0 84px}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--sage2);color:var(--accent2);border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:750;letter-spacing:.04em}.dot{width:7px;height:7px;border-radius:50%;background:#79a184}h1{font-size:clamp(2.7rem,5.6vw,4.7rem);line-height:1.03;letter-spacing:-.055em;margin:22px 0 18px;max-width:680px}h1 em{font-style:normal;color:var(--accent)}.lead{font-size:1.13rem;color:var(--muted);max-width:530px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.secondary{background:transparent;color:var(--ink);border:1px solid #cbd6cc}.btn.secondary:hover{background:white}.micro{font-size:.82rem;color:var(--muted);margin-top:16px}
-.visual{min-height:440px;position:relative;display:grid;place-items:center}.blob{position:absolute;width:390px;height:390px;border-radius:48% 52% 55% 45%;background:var(--sage);transform:rotate(-12deg)}.mock{position:relative;width:min(390px,100%);background:white;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:var(--shadow);transform:rotate(2deg)}.mock-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.78rem}.mock h3{font-size:1.5rem;margin:14px 0 4px;letter-spacing:-.03em}.mock p{margin:0;color:var(--muted);font-size:.85rem}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:22px 0}.day{background:#f5f7f3;border-radius:10px;text-align:center;padding:9px 2px;font-size:.72rem;color:var(--muted)}.day b{display:block;color:var(--ink);font-size:.9rem;margin-top:4px}.day.active{background:var(--accent);color:white}.day.active b{color:white}.task{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:11px 0;font-size:.83rem}.check{width:17px;height:17px;border:1.5px solid #9db5a2;border-radius:6px;flex:none}.task.done .check{background:var(--accent);border-color:var(--accent)}.task.done span:last-child{color:#8a9890;text-decoration:line-through}.tag{margin-left:auto;background:var(--peach);color:#916b50;padding:4px 8px;border-radius:999px;font-size:.68rem}
-.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:23px 0}.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.trust-item{display:flex;gap:12px;align-items:center}.ico{width:38px;height:38px;border-radius:12px;background:var(--sage2);display:grid;place-items:center;font-size:1.05rem}.trust-item b{display:block;font-size:.9rem}.trust-item small{color:var(--muted);font-size:.78rem}
-section{padding:82px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.kicker{color:var(--accent);font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}.section-head h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;line-height:1.1;margin:12px 0}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}.card .num{font-size:.75rem;color:var(--accent);font-weight:800;letter-spacing:.1em}.card h3{margin:14px 0 7px;font-size:1.15rem}.card p{color:var(--muted);font-size:.91rem;margin:0}.card-icon{width:48px;height:48px;border-radius:15px;background:var(--sage2);display:grid;place-items:center;font-size:1.35rem;margin-top:20px}
-.product{background:var(--sage2)}.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}.product-art{background:#e2eadf;border-radius:24px;padding:30px;min-height:360px;display:grid;place-items:center;overflow:hidden}.paper{width:78%;background:#fff;border-radius:8px;padding:25px;box-shadow:0 15px 40px rgba(32,53,47,.12);transform:rotate(-4deg)}.paper small{color:var(--accent);font-weight:800;letter-spacing:.12em}.paper h3{font-size:1.7rem;line-height:1.05;margin:12px 0 20px}.line{height:9px;border-radius:8px;background:#edf1eb;margin:10px 0}.line.short{width:58%}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:20px}.mini-grid i{height:42px;border:1px solid #dfe7df;border-radius:5px}.product-copy h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;line-height:1.08;margin:12px 0}.product-copy p{color:var(--muted)}.list{padding:0;list-style:none;margin:22px 0}.list li{margin:11px 0;color:var(--ink);font-size:.94rem}.list li:before{content:"✓";color:var(--accent);font-weight:900;margin-right:10px}.price{display:flex;align-items:baseline;gap:8px;margin:20px 0}.price strong{font-size:2rem;letter-spacing:-.04em}.price span{color:var(--muted);font-size:.84rem}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:24px;border-top:2px solid #b9cbbd}.step b{color:var(--accent);font-size:.78rem;letter-spacing:.1em}.step h3{margin:12px 0 6px}.step p{margin:0;color:var(--muted);font-size:.9rem}
-.faq{max-width:760px;margin:auto}.faq details{background:white;border:1px solid var(--line);border-radius:13px;padding:17px 20px;margin:10px 0}.faq summary{font-weight:750;cursor:pointer}.faq details p{color:var(--muted);margin:12px 0 0;font-size:.92rem}
-.cta{background:var(--ink);color:white;border-radius:24px;padding:52px 25px;text-align:center}.cta h2{font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 12px}.cta p{color:#c3d0c8;max-width:560px;margin:0 auto 24px}.cta .btn{background:#e2eee4;color:var(--ink)}.cta .btn:hover{background:white}
-footer{padding:34px 0 45px;color:var(--muted);font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:24px}.foot strong{color:var(--ink)}.notice{margin-top:18px;max-width:850px;font-size:.75rem;line-height:1.5}
-@media(max-width:800px){nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;gap:20px;padding:55px 0}.visual{min-height:390px}.blob{width:310px;height:310px}.trust-grid{grid-template-columns:1fr;gap:14px}.cards,.steps{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr;gap:30px}.product-art{min-height:300px}section{padding:62px 0}.foot{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyKit: pack digital de organización estudiantil para planificar tareas, exámenes y semanas de estudio.">
+  <title>StudyKit | Organiza tu curso</title>
+  <style>
+    :root{--ink:#25352f;--muted:#66766d;--sage:#dce8dc;--sage-dark:#6c8878;--cream:#fbfaf5;--paper:#fffefa;--line:#e4e8df;--accent:#d9a66f}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit} .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{padding:20px 0;border-bottom:1px solid var(--line);background:#fbfaf5eF}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:1.25rem;font-weight:850;letter-spacing:-.04em}.brand span{color:var(--sage-dark)}
+    nav a{text-decoration:none;color:var(--muted);font-size:.94rem;margin-left:20px}
+    .hero{padding:76px 0 62px;display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}
+    .eyebrow{display:inline-block;background:var(--sage);color:#476454;padding:6px 12px;border-radius:30px;font-weight:750;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+    h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.065em;margin:18px 0}
+    h1 em{font-style:normal;color:var(--sage-dark)} .lead{font-size:1.13rem;color:var(--muted);max-width:570px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-block;text-decoration:none;border-radius:12px;padding:13px 20px;font-weight:750}
+    .btn.primary{background:var(--ink);color:white}.btn.secondary{border:1px solid var(--line);background:var(--paper)}
+    .note{font-size:.83rem;color:var(--muted);margin-top:13px}
+    .preview{background:var(--sage);border-radius:28px;padding:24px;transform:rotate(1deg)}
+    .sheet{background:var(--paper);border:1px solid #e8e8de;border-radius:14px;padding:23px;box-shadow:0 18px 45px #33483b14}
+    .sheet-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;font-weight:800}
+    .mini-label{font-size:.7rem;letter-spacing:.08em;color:var(--sage-dark);font-weight:800}
+    .week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:17px 0}
+    .day{background:#f2f5ee;border-radius:7px;padding:9px 4px;text-align:center;font-size:.7rem;color:var(--muted)}
+    .day b{display:block;color:var(--ink);font-size:.85rem}
+    .line{height:8px;background:#edf0e9;border-radius:10px;margin:11px 0}.line.short{width:63%}
+    section{padding:64px 0}.section-head{max-width:650px;margin-bottom:28px}
+    h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.045em;margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:21px}
+    .feature .num{color:var(--sage-dark);font-weight:850;font-size:.8rem}
+    .feature h3{margin:8px 0 5px;font-size:1.05rem}
+    .feature p{margin:0;color:var(--muted);font-size:.93rem}
+    .offer{background:#e8eee5;border-radius:26px;padding:36px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
+    .price{font-size:2.7rem;font-weight:900;letter-spacing:-.06em;line-height:1}.price small{font-size:.85rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+    .buy{background:var(--paper);border:1px solid #d5ded2;border-radius:15px;padding:22px;min-width:230px;text-align:center}
+    .buy .btn{display:block;margin-top:15px;background:#a5b6a7;color:#23372b;cursor:not-allowed}
+    .status{font-size:.8rem;color:#596e60;margin-top:10px}
+    .faq{max-width:760px}.faq article{border-top:1px solid var(--line);padding:17px 0}.faq h3{margin:0 0 5px;font-size:1rem}.faq p{margin:0;color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.86rem}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:50px;gap:30px}.features{grid-template-columns:1fr}.offer{grid-template-columns:1fr}.buy{min-width:0}nav a{margin-left:10px;font-size:.82rem}}
+  </style>
 </head>
 <body>
-<header class="wrap">
-  <a class="brand" href="#" aria-label="StudyKit, inicio">STUDY<span>KIT</span></a>
-  <nav aria-label="Navegación principal">
-    <a href="#como-funciona">Cómo funciona</a><a href="#producto">El pack</a><a href="#preguntas">Preguntas</a>
-    <a class="nav-cta" href="#producto">Descubrir el pack</a>
-  </nav>
-</header>
+<header><div class="wrap"><nav><div class="brand">Study<span>Kit</span></div><div><a href="#incluye">Qué incluye</a><a href="#precio">Precio</a><a href="#dudas">Dudas</a></div></nav></div></header>
 <main>
-<section class="hero wrap">
-  <div>
-    <div class="eyebrow"><span class="dot"></span> ORGANIZACIÓN SIN COMPLICACIONES</div>
-    <h1>Menos caos.<br><em>Más claridad</em> para estudiar.</h1>
-    <p class="lead">Una forma sencilla de ordenar tus tareas, visualizar tus exámenes y planificar tu semana sin complicarte con mil herramientas.</p>
-    <div class="actions"><a class="btn" href="#producto">Conocer StudyKit <span aria-hidden="true">&nbsp;→</span></a><a class="btn secondary" href="#como-funciona">Ver cómo funciona</a></div>
-    <p class="micro">Plantillas digitales imprimibles · A tu ritmo · Diseño sencillo</p>
-  </div>
-  <div class="visual" aria-label="Vista previa ilustrativa de un planificador semanal">
-    <div class="blob"></div>
-    <div class="mock">
-      <div class="mock-top"><b>STUDYKIT / PLAN SEMANAL</b><span>✦</span></div>
-      <h3>Tu semana, en orden.</h3><p>Un paso cada vez. Tú marcas el ritmo.</p>
-      <div class="week"><div class="day">L<b>12</b></div><div class="day active">M<b>13</b></div><div class="day">X<b>14</b></div><div class="day">J<b>15</b></div><div class="day">V<b>16</b></div><div class="day">S<b>17</b></div><div class="day">D<b>18</b></div></div>
-      <div class="task done"><i class="check"></i><span>Revisar apuntes</span><span class="tag">Hecho</span></div>
-      <div class="task"><i class="check"></i><span>Preparar trabajo</span><span class="tag">Prioridad</span></div>
-      <div class="task"><i class="check"></i><span>Organizar la mochila</span></div>
-      <div class="task"><i class="check"></i><span>Reservar tiempo libre</span></div>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Tu curso, más organizado</span>
+      <h1>Menos caos.<br><em>Más claridad.</em></h1>
+      <p class="lead">Un pack digital imprimible para ordenar tus tareas, preparar exámenes y planificar tu semana de estudio, todo en un mismo lugar.</p>
+      <div class="actions"><a class="btn primary" href="#precio">Ver el pack y el precio</a><a class="btn secondary" href="#incluye">Descubrir qué incluye</a></div>
+      <p class="note">Formato PDF digital · Descarga e impresión · No se envía ningún producto físico.</p>
+    </div>
+    <div class="preview" aria-label="Vista decorativa de un planificador semanal">
+      <div class="sheet">
+        <div class="sheet-top"><span>Mi semana</span><span class="mini-label">STUDYKIT</span></div>
+        <p class="mini-label">PLANIFICA · PRIORIZA · AVANZA</p>
+        <div class="week"><div class="day">LUN<b>01</b></div><div class="day">MAR<b>02</b></div><div class="day">MIÉ<b>03</b></div><div class="day">JUE<b>04</b></div><div class="day">VIE<b>05</b></div><div class="day">SÁB<b>06</b></div><div class="day">DOM<b>07</b></div></div>
+        <p><strong>Prioridades de la semana</strong></p><div class="line"></div><div class="line"></div><div class="line short"></div>
+        <p><strong>Recordatorios</strong></p><div class="line"></div><div class="line short"></div>
+      </div>
     </div>
   </div>
-</section>
-<div class="trust"><div class="wrap trust-grid">
-  <div class="trust-item"><div class="ico">✦</div><div><b>Fácil de entender</b><small>Diseño claro y directo</small></div></div>
-  <div class="trust-item"><div class="ico">▤</div><div><b>Flexible</b><small>Adáptalo a tu rutina</small></div></div>
-  <div class="trust-item"><div class="ico">♡</div><div><b>Sin presión</b><small>Avanza a tu propio ritmo</small></div></div>
-</div></div>
-<section class="wrap" id="como-funciona">
-  <div class="section-head"><div class="kicker">Una rutina más clara</div><h2>Organizarte puede ser más sencillo.</h2><p>No necesitas cambiarlo todo. Empieza por ver qué tienes pendiente y decide cuál es el siguiente paso.</p></div>
-  <div class="cards">
-    <article class="card"><span class="num">01 / PLANIFICA</span><div class="card-icon">▦</div><h3>Visualiza tu semana</h3><p>Reúne tareas, asignaturas y prioridades en un solo lugar para tener una visión general.</p></article>
-    <article class="card"><span class="num">02 / PRIORIZA</span><div class="card-icon">◎</div><h3>Divide lo importante</h3><p>Convierte trabajos y exámenes en pasos pequeños que puedas organizar con calma.</p></article>
-    <article class="card"><span class="num">03 / REVISA</span><div class="card-icon">↗</div><h3>Ajusta tu plan</h3><p>Al terminar la semana, revisa qué te ha funcionado y qué quieres cambiar.</p></article>
-  </div>
-</section>
-<section class="product" id="producto">
-  <div class="wrap product-grid">
-    <div class="product-art" aria-label="Ilustración de las páginas del planificador StudyKit">
-      <div class="paper"><small>STUDYKIT · ORGANIZADOR</small><h3>Organiza tus<br>estudios.</h3><div class="line"></div><div class="line short"></div><div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="line"></div><div class="line short"></div></div>
+  <section id="incluye"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Dentro del pack</span><h2>Todo lo esencial para organizarte</h2><p class="muted">Nueve páginas imprimibles para planificar el estudio a tu manera.</p></div>
+    <div class="features">
+      <article class="feature"><span class="num">01</span><h3>Planificador semanal</h3><p>Distribuye tareas y prioridades durante la semana.</p></article>
+      <article class="feature"><span class="num">02</span><h3>Calendario mensual</h3><p>Ten a la vista fechas y compromisos importantes.</p></article>
+      <article class="feature"><span class="num">03</span><h3>Seguimiento de exámenes</h3><p>Apunta asignaturas y fechas de evaluación.</p></article>
+      <article class="feature"><span class="num">04</span><h3>Lista de tareas</h3><p>Anota lo pendiente y marca lo que termines.</p></article>
+      <article class="feature"><span class="num">05</span><h3>Horario de estudio</h3><p>Organiza tus bloques y actividades.</p></article>
+      <article class="feature"><span class="num">06</span><h3>Hábitos y objetivos</h3><p>Registra hábitos y define pequeños objetivos.</p></article>
     </div>
-    <div class="product-copy">
-      <div class="kicker">EL PACK INICIAL</div><h2>Tu espacio para poner las ideas en orden.</h2>
-      <p>StudyKit es un pack de páginas imprimibles para ayudarte a planificar tu semana, apuntar fechas importantes y revisar tus objetivos.</p>
-      <ul class="list"><li>Plan semanal y prioridades</li><li>Calendario mensual y fechas importantes</li><li>Seguimiento de exámenes y tareas</li><li>Horario, hábitos y apuntes rápidos</li><li>Revisión y objetivos de la semana</li></ul>
-      <div class="price"><strong>Próximamente</strong><span>Precio y disponibilidad por confirmar</span></div>
-      <a class="btn" href="#preguntas">Quiero saber más</a>
-      <p class="micro">Estamos preparando el lanzamiento. Todavía no se aceptan pedidos ni pagos.</p>
-    </div>
-  </div>
-</section>
-<section class="wrap" id="pasos">
-  <div class="section-head"><div class="kicker">Empieza a tu manera</div><h2>Un sistema sencillo, en tres pasos.</h2><p>Usa solo las páginas que te ayuden y adapta el plan a tu vida real.</p></div>
-  <div class="steps">
-    <div class="step"><b>PASO 01</b><h3>Descubre lo que tienes</h3><p>Anota tus tareas, fechas y compromisos para despejar la cabeza.</p></div>
-    <div class="step"><b>PASO 02</b><h3>Elige tus prioridades</h3><p>Decide qué necesita atención primero y divide el trabajo en partes manejables.</p></div>
-    <div class="step"><b>PASO 03</b><h3>Haz una revisión</h3><p>Comprueba tu avance y modifica el plan cuando lo necesites.</p></div>
-  </div>
-</section>
-<section class="wrap faq" id="preguntas">
-  <div class="section-head"><div class="kicker">Preguntas frecuentes</div><h2>Antes de empezar.</h2></div>
-  <details><summary>¿Qué es StudyKit?</summary><p>Es un proyecto de recursos digitales imprimibles para ayudar a estudiantes a organizar tareas, horarios y fechas importantes.</p></details>
-  <details><summary>¿Necesito una aplicación especial?</summary><p>No. El pack está pensado como PDF imprimible. Puedes abrirlo con un lector de PDF e imprimir las páginas que quieras.</p></details>
-  <details><summary>¿StudyKit garantiza mejores notas?</summary><p>No. Una plantilla puede ayudarte a organizarte, pero los resultados dependen de muchos factores. StudyKit no promete notas, aprobados ni resultados académicos concretos.</p></details>
-  <details><summary>¿Puedo comprarlo ahora?</summary><p>Aún no. Esta página es una presentación previa y no procesa pagos ni recoge datos personales. La disponibilidad y las condiciones se publicarán cuando el lanzamiento esté preparado.</p></details>
-  <details><summary>¿Cómo se gestionarán los pedidos?</summary><p>Cuando el proyecto esté listo, se indicará claramente el precio final, qué incluye, las condiciones de compra, el contacto responsable y cómo se entrega el archivo.</p></details>
-</section>
-<section class="wrap"><div class="cta"><h2>Haz espacio para lo que importa.</h2><p>Empieza por una lista, una fecha y un pequeño paso. La organización debe ayudarte, no añadirte presión.</p><a class="btn" href="#producto">Explorar el pack StudyKit</a></div></section>
+    <p class="muted" style="margin-top:16px">También incluye páginas de notas y revisión semanal.</p>
+  </div></section>
+  <section id="precio"><div class="wrap"><div class="offer">
+    <div><span class="eyebrow">Pack digital StudyKit</span><h2 style="margin-top:14px">Organiza tu estudio desde hoy</h2><p class="muted">Recibirás un PDF de 9 páginas para guardar e imprimir. Puedes reutilizar las páginas tantas veces como quieras para tu uso personal.</p><div class="price">3,99 € <small>pago único · precio inicial de prueba</small></div></div>
+    <div class="buy"><strong>Compra online</strong><a class="btn" aria-disabled="true">Compra próximamente</a><div class="status">El pago y la descarga automática aún no están activados.</div></div>
+  </div></div></section>
+  <section id="dudas"><div class="wrap faq"><div class="section-head"><span class="eyebrow">Preguntas frecuentes</span><h2>Antes de empezar</h2></div>
+    <article><h3>¿Cómo recibiré el pack?</h3><p>Será un archivo PDF digital. La entrega automática se activará cuando esté configurado el sistema de pago.</p></article>
+    <article><h3>¿Me enviarán algo a casa?</h3><p>No. Es un producto digital; no incluye envío ni material físico.</p></article>
+    <article><h3>¿Puedo imprimirlo?</h3><p>Sí. Está pensado para guardarlo en digital o imprimir las páginas que necesites.</p></article>
+    <article><h3>¿Ya puedo comprarlo?</h3><p>Todavía no. El precio se muestra como precio inicial previsto, pero no se aceptan pagos desde esta página por ahora.</p></article>
+  </div></section>
 </main>
-<footer><div class="wrap"><div class="foot"><strong class="brand">STUDY<span>KIT</span></strong><span>Organiza tu tiempo. A tu manera.</span></div>
-<p class="notice">Página de presentación de un proyecto en preparación. No constituye una oferta de venta ni permite realizar pedidos o pagos. Antes de publicar una tienda comercial, deberán añadirse los datos legales y de contacto del responsable, precios definitivos, condiciones de compra, privacidad y demás información aplicable. StudyKit no está afiliado a centros educativos ni garantiza resultados académicos.</p>
-</div></footer>
+<footer><div class="wrap">© 2026 StudyKit · Organiza tu estudio a tu manera.</div></footer>
 </body></html>
